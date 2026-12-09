@@ -11,27 +11,18 @@ print(result[0])
 print(result[1])
 
 func cut(board: [[Int]]) -> [Int] {
-    var isWhiteBoard: Bool {
-        for line in board {
-            for box in line {
-                if box == 1 { return false }
-            }
-        }
-
-        return true
+    if (board.allSatisfy { 
+        $0.allSatisfy { $0 == 0 }
+    }) {
+        return [answer[0] + 1, answer[1]]
     }
-    var isBlueBoard: Bool {
-        for line in board {
-            for box in line {
-                if box == 0 { return false }
-            }
-        }
-
-        return true
+       
+    if (board.allSatisfy { 
+        $0.allSatisfy { $0 == 1 }
+    }) {
+        return [answer[0], answer[1] + 1] 
     }
-    if isWhiteBoard { return [answer[0] + 1, answer[1]] }
-    if isBlueBoard { return [answer[0], answer[1] + 1] }
-
+        
     let quater1 = board[0..<board.count/2].map { Array($0[0..<board.count/2]) }
     let quater2 = board[0..<board.count/2].map { Array($0[(board.count/2)...]) }
     let quater3 = board[(board.count/2)...].map { Array($0[0..<board.count/2]) }
